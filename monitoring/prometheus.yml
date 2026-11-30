@@ -5,5 +5,5 @@ scrape_configs:
   - job_name: 'library-api'
     metrics_path: '/actuator/prometheus'
     static_configs:
-      # L'application tourne sur le PC (mvn spring-boot:run), Prometheus dans Docker
+      # L'application tourne sur le PC (mvn spring-boot:run), P
       - targets: ['host.docker.internal:8080']
