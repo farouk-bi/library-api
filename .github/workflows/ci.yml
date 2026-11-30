@@ -13,7 +13,7 @@ env:
 
 jobs:
   # ---------------------------------------------------------------
-  # 1. Gitleaks : recherche de secrets (TP2)
+  # 1. Gitleaks : recherche de secrets
   # ---------------------------------------------------------------
   gitleaks:
     name: 1. Gitleaks - secrets
@@ -37,7 +37,7 @@ jobs:
           path: results.sarif
           if-no-files-found: ignore
   # ---------------------------------------------------------------
-  # 2. Trivy fs : librairies vulnerables dans pom.xml (SCA) - NOUVEAU
+  # 2. Trivy fs : librairies vulnerables dans pom.xml (SCA)
   # ---------------------------------------------------------------
   dependency-scan:
     name: 2. Trivy fs - dependances (SCA)
@@ -72,7 +72,7 @@ jobs:
           if-no-files-found: ignore
 
   # ---------------------------------------------------------------
-  # 3. Build Maven + tests unitaires (TP1)
+  # 3. Build Maven + tests unitaires
   # ---------------------------------------------------------------
   build:
     name: 3. Build Maven + tests
@@ -100,7 +100,7 @@ jobs:
           retention-days: 1
 
   # ---------------------------------------------------------------
-  # 4. SonarCloud : SAST + Quality Gate bloquant (TP3)
+  # 4. SonarCloud : SAST + Quality Gate bloquant
   # ---------------------------------------------------------------
   sonarcloud:
     name: 4. SonarCloud - SAST + Quality Gate
@@ -141,7 +141,7 @@ jobs:
             -Dsonar.qualitygate.timeout=300
 
   # ---------------------------------------------------------------
-  # 5. Docker : build + test du conteneur (TP1 / TP2)
+  # 5. Docker : build + test du conteneur
   # ---------------------------------------------------------------
   docker-build-test:
     name: 5. Docker - build + test
@@ -182,7 +182,7 @@ jobs:
           retention-days: 1
 
   # ---------------------------------------------------------------
-  # 6. Trivy : CVE de l'image, bloquant (TP2)
+  # 6. Trivy : CVE de l'image, bloquant
   # ---------------------------------------------------------------
   trivy:
     name: 6. Trivy - scan de l'image
@@ -220,7 +220,7 @@ jobs:
           if-no-files-found: ignore
 
 # ---------------------------------------------------------------
-# 7. OWASP ZAP : test dynamique de l'appli en marche (DAST) - NOUVEAU
+# 7. OWASP ZAP : test dynamique de l'appli en marche (DAST)
 # ---------------------------------------------------------------
   zap:
     name: 7. OWASP ZAP - DAST
@@ -258,7 +258,7 @@ jobs:
         if: always()
         run: docker rm -f library-zap || true          
   # ---------------------------------------------------------------
-  # 8. Push Docker Hub : seulement si TOUT est vert, sur main (TP1 / TP2)
+  # 8. Push Docker Hub : seulement si TOUT est vert, sur main
   # ---------------------------------------------------------------
   push:
     name: 8. Push Docker Hub
